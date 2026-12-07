@@ -15,7 +15,7 @@
 <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("loading");setTimeout(function(){d.classList.remove("loading");d.classList.add("ready")},6000)})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Hanken+Grotesk:wght@400;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Courier+Prime:wght@700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,226 +23,143 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <div class="loader" id="loader" role="status">
-  <p class="px" id="loadText">Loading 00%</p>
-  <div class="bar" id="loadBar" aria-hidden="true"><i></i></div>
-  <p class="px dim">Click to skip</p>
+  <p class="lbl" id="dealHead">Handing out roles</p>
+  <p class="deal" id="dealRole">Innocent</p>
+  <p class="lbl dim">Click to skip</p>
 </div>
 
 <header class="nav">
+  <a class="brand" href="#top" aria-label="Murder Monkey, back to top">
+    <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#17171b"/><circle cx="11" cy="28" r="9" fill="#e5262f"/><circle cx="53" cy="28" r="9" fill="#e5262f"/><ellipse cx="32" cy="31" rx="22" ry="20" fill="#e5262f"/><ellipse cx="32" cy="35" rx="15" ry="13" fill="#f2ede4"/><circle cx="26" cy="32" r="3" fill="#060607"/><circle cx="38" cy="32" r="3" fill="#060607"/><path d="M26 41q6 4 12 0" fill="none" stroke="#060607" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span>Murder Monkey</span>
+  </a>
   <nav aria-label="Main">
-    <a class="logo" href="#top" aria-label="Murder Monkey, back to top">
-      <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#17171b"/><circle cx="11" cy="28" r="9" fill="#e5262f"/><circle cx="53" cy="28" r="9" fill="#e5262f"/><ellipse cx="32" cy="31" rx="22" ry="20" fill="#e5262f"/><ellipse cx="32" cy="35" rx="15" ry="13" fill="#f2ede4"/><circle cx="26" cy="32" r="3" fill="#060607"/><circle cx="38" cy="32" r="3" fill="#060607"/><path d="M26 41q6 4 12 0" fill="none" stroke="#060607" stroke-width="2.4" stroke-linecap="round"/></svg>
-    </a>
-    <span class="sep" aria-hidden="true"></span>
-    <a class="lnk" href="#move">Move</a>
-    <a class="lnk" href="#round">Round</a>
+    <a class="lnk" href="#round">The round</a>
     <a class="lnk" href="#roles">Roles</a>
+    <a class="lnk" href="#move">Moving</a>
     <a class="lnk" href="#modes">Modes</a>
-    <a class="lnk" href="#friends">Friends</a>
-    <span class="sep" aria-hidden="true"></span>
-    <a class="pill" data-link="discord" href="#get">Discord</a>
+    <a class="lnk" href="#lobby">Lobby</a>
   </nav>
+  <a class="pill" data-link="discord" href="#get">Discord</a>
 </header>
 
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero" data-shape="monkey" data-x=".5" data-y=".47" data-s=".5" data-ym=".4">
+  <section class="hero" data-shape="monkey" data-x=".73" data-y=".53" data-s=".45" data-xm=".5" data-ym=".27" data-sm=".24">
+    <p class="lbl">Multiplayer VR murder mystery <span aria-hidden="true">/</span> Coming soon</p>
     <h1 class="title">
       <span class="vh">Murder Monkey</span>
-      <svg class="scrawl" viewBox="-16 -16 452 264" aria-hidden="true">
-        <defs>
-          <filter id="rough" x="-6%" y="-8%" width="112%" height="116%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n1"/>
-            <feDisplacementMap in="SourceGraphic" in2="n1" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
-            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="n2"/>
-            <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.4 2.45" result="grain"/>
-            <feComposite in="d" in2="grain" operator="in"/>
-          </filter>
-        </defs>
-        <g filter="url(#rough)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <g stroke="#f2ede4" stroke-width="10">
-            <!-- MURDER -->
-            <path pathLength="1" style="--i:0" transform="translate(0 0) rotate(-3 30 50)" d="M5 97 L9 5 L30 60 L51 4 L56 98"/>
-            <path pathLength="1" style="--i:1" transform="translate(72 3) rotate(2 30 50)" d="M7 4 L8 62 Q9 96 30 96 Q52 96 53 62 L54 5"/>
-            <path pathLength="1" style="--i:2" transform="translate(144 -2) rotate(-2 30 50)" d="M9 98 L10 5 Q54 0 51 28 Q48 52 11 52 M26 53 L54 98"/>
-            <path pathLength="1" style="--i:3" transform="translate(216 2) rotate(3 30 50)" d="M9 5 L10 96 M7 6 Q57 6 56 52 Q55 95 8 96"/>
-            <path pathLength="1" style="--i:4" transform="translate(288 -1) rotate(-1 30 50)" d="M51 6 L10 7 L11 96 L53 94 M11 51 L43 50"/>
-            <path pathLength="1" style="--i:5" transform="translate(360 3) rotate(2 30 50)" d="M9 98 L10 5 Q54 0 51 28 Q48 52 11 52 M26 53 L54 98"/>
-            <!-- MONKEY -->
-            <path pathLength="1" style="--i:6" transform="translate(0 128) rotate(2 30 50)" d="M5 97 L9 5 L30 60 L51 4 L56 98"/>
-            <path pathLength="1" style="--i:7" transform="translate(72 125) rotate(-3 30 50)" d="M30 4 Q5 5 6 52 Q7 97 31 96 Q55 95 54 49 Q53 4 28 5"/>
-            <path pathLength="1" style="--i:8" transform="translate(144 129) rotate(1 30 50)" d="M8 98 L9 5 L51 95 L52 4"/>
-            <path pathLength="1" style="--i:9" transform="translate(216 126) rotate(-2 30 50)" d="M10 4 L11 98 M52 6 L13 56 M26 44 L55 98"/>
-            <path pathLength="1" style="--i:10" transform="translate(288 128) rotate(3 30 50)" d="M51 6 L10 7 L11 96 L53 94 M11 51 L43 50"/>
-            <path pathLength="1" style="--i:11" transform="translate(360 124) rotate(-1 30 50)" d="M6 5 L30 52 M55 4 L30 52 L29 98"/>
-          </g>
-          <g stroke="#e5262f" stroke-width="5">
-            <path pathLength="1" style="--i:13" d="M103 100 L104 117"/>
-            <path pathLength="1" style="--i:14" d="M199 97 L199 110"/>
-            <path pathLength="1" style="--i:15" d="M416 101 L417 121"/>
-          </g>
-        </g>
-      </svg>
+      <span class="cut a" aria-hidden="true">Murder<br>Monkey</span>
+      <span class="cut b" aria-hidden="true">Murder<br>Monkey</span>
+      <i class="slash" aria-hidden="true"></i>
     </h1>
-    <p class="px tagline">Multiplayer VR murder mystery <span aria-hidden="true">·</span> Coming soon</p>
+    <p class="lede">One monkey has a knife. One has a gun. Everyone else has to work out who is lying.</p>
     <div class="cta">
       <a class="btn" data-link="discord" href="#get">Join the Discord</a>
       <a class="btn alt" data-link="store" href="#get" hidden>Get the game</a>
-      <a class="more" href="#round">See how a round works <span aria-hidden="true">›</span></a>
+      <a class="more" href="#round">See how a round works <span aria-hidden="true">&rsaquo;</span></a>
     </div>
-    <a class="down" href="#move" aria-label="Scroll to the next section">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </section>
-
-  <!-- MOVE -->
-  <section id="move" class="sec split" data-shape="monkey" data-x=".74" data-y=".54" data-s=".4" data-xm=".5" data-ym=".3" data-sm=".25">
-    <p class="px eyebrow">How you move</p>
-    <h2>No thumbsticks. Just arms.</h2>
-    <p class="lede">You get around the way a monkey does. Push off the floor, shove off the walls and swing your arms to build speed. When the knife comes out, getting away is down to how fast your own two arms can go.</p>
-    <ul class="tags">
-      <li>Motion controllers</li>
-      <li>Standing or roomscale</li>
-      <li>Voice chat</li>
-    </ul>
+    <p class="lbl note">Your role this visit: <b id="myRole">Innocent</b></p>
   </section>
 
   <!-- ROUND -->
   <section id="round" class="sec round">
     <div class="head">
-      <p class="px eyebrow">Every round</p>
+      <p class="lbl eyebrow">Every round</p>
       <h2>One of you has a knife.</h2>
       <p class="lede">When a round starts, the game hands out roles in secret. One monkey gets a knife. One gets a gun. Everyone else gets nothing but their eyes and their friends, and one of those friends is lying.</p>
     </div>
     <div class="stage" id="stage">
-      <p class="px hint" aria-hidden="true">Move your light</p>
+      <p class="lbl hint" aria-hidden="true">Find the knife</p>
       <div class="lineup" id="lineup"></div>
       <div class="dark" aria-hidden="true"></div>
     </div>
     <div class="verdict">
-      <p id="verdict" role="status">Seven monkeys, one knife. Move your light over the line-up and pick the one you would shoot.</p>
+      <p id="verdict" role="status">Seven monkeys, one knife. Sweep your light over the line-up and pick the one you would shoot.</p>
       <button type="button" class="ghost" id="redeal" hidden>Deal again</button>
     </div>
   </section>
 
   <!-- ROLES -->
-  <section id="roles" class="roles" aria-label="Roles">
-    <article class="role" style="--c:var(--red-hi)" data-shape="murderer" data-x=".72" data-y=".5" data-s=".33" data-xm=".5" data-ym=".3" data-sm=".24">
-      <p class="px eyebrow">One per round</p>
-      <h2>The Murderer</h2>
-      <p class="lede">You have the knife and nobody knows it. Act normal, get close and pick your moment. Drop every monkey before the clock runs out and the round is yours.</p>
-      <div class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    </article>
-    <article class="role" style="--c:var(--gold)" data-shape="sheriff" data-x=".72" data-y=".5" data-s=".33" data-xm=".5" data-ym=".3" data-sm=".24">
-      <p class="px eyebrow">One per round</p>
-      <h2>The Sheriff</h2>
-      <p class="lede">You have the only gun in the building. Shoot the Murderer and everybody lives. Shoot an innocent monkey and you go down with them.</p>
-      <div class="ticks" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
-    </article>
-    <article class="role" style="--c:var(--teal)" data-shape="innocent" data-x=".72" data-y=".5" data-s=".33" data-xm=".5" data-ym=".3" data-sm=".24">
-      <p class="px eyebrow">Everyone else</p>
-      <h2>The Innocents</h2>
-      <p class="lede">No weapon and no idea who to trust. Collect coins, watch everyone's hands and stay alive. If the Sheriff drops, the gun stays on the floor for whoever is brave enough to grab it.</p>
-      <div class="ticks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-    </article>
+  <section id="roles" class="sec split" data-shape="murderer" data-x=".73" data-y=".5" data-s=".33" data-xm=".5" data-ym=".25" data-sm=".2">
+    <p class="lbl eyebrow">Three roles</p>
+    <h2>Who are you this round?</h2>
+    <div class="picker">
+      <div class="opt on" style="--c:var(--red-hi)">
+        <button type="button" data-role="murderer" aria-expanded="true" aria-controls="r-murderer"><span>The Murderer</span><small>One per round</small></button>
+        <p class="lede" id="r-murderer">You have the knife and nobody knows it. Act normal, get close and pick your moment. Drop every monkey before the clock runs out and the round is yours.</p>
+      </div>
+      <div class="opt" style="--c:var(--gold)">
+        <button type="button" data-role="sheriff" aria-expanded="false" aria-controls="r-sheriff"><span>The Sheriff</span><small>One per round</small></button>
+        <p class="lede" id="r-sheriff">You have the only gun in the building. Shoot the Murderer and everybody lives. Shoot an innocent monkey and you go down with them.</p>
+      </div>
+      <div class="opt" style="--c:var(--teal)">
+        <button type="button" data-role="innocent" aria-expanded="false" aria-controls="r-innocent"><span>The Innocents</span><small>Everyone else</small></button>
+        <p class="lede" id="r-innocent">No weapon and no idea who to trust. Collect coins, watch everyone's hands and stay alive. If the Sheriff drops, the gun stays on the floor for whoever is brave enough to grab it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOVE -->
+  <section id="move" class="sec split" data-shape="monkey" data-x=".74" data-y=".54" data-s=".4" data-xm=".5" data-ym=".3" data-sm=".25">
+    <p class="lbl eyebrow">Getting around</p>
+    <h2>No thumbsticks. Just arms.</h2>
+    <p class="lede">You get around the way a monkey does. Push off the floor, shove off the walls and swing your arms to build speed. When the knife comes out, getting away is down to how fast your own two arms can go.</p>
   </section>
 
   <!-- MODES -->
-  <section id="modes" class="sec center">
-    <p class="px eyebrow">Game modes</p>
-    <h2>Three ways to get stabbed.</h2>
-    <div class="modes">
-      <article class="card" style="--c:var(--red-hi)">
-        <div class="art">
-          <svg viewBox="0 0 320 190" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <section id="modes" class="sec">
+    <p class="lbl eyebrow">Game modes</p>
+    <h2>Same monkeys, different rules.</h2>
+    <ol class="rows">
+      <li style="--c:var(--red-hi)">
+        <div class="art"><svg viewBox="0 0 320 190" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <g transform="translate(40 76)"><circle cx="8" cy="30" r="9"/><circle cx="62" cy="30" r="9"/><ellipse cx="35" cy="34" rx="25" ry="23"/><path d="M27 31v.01M43 31v.01" stroke-width="5"/></g>
             <g transform="translate(125 66)"><circle cx="8" cy="30" r="9"/><circle cx="62" cy="30" r="9"/><ellipse cx="35" cy="34" rx="25" ry="23"/><path d="M27 31v.01M43 31v.01" stroke-width="5"/></g>
             <g transform="translate(210 76)"><circle cx="8" cy="30" r="9"/><circle cx="62" cy="30" r="9"/><ellipse cx="35" cy="34" rx="25" ry="23"/><path d="M27 31v.01M43 31v.01" stroke-width="5"/></g>
             <path d="M68 52q0-10 8-10t8 8q0 7-8 9v5M76 71v.01M153 42q0-10 8-10t8 8q0 7-8 9v5M161 61v.01M238 52q0-10 8-10t8 8q0 7-8 9v5M246 71v.01" stroke="#f2ede4" stroke-width="3"/>
-          </svg>
-        </div>
-        <p class="px kind">Classic</p>
-        <h3>Mystery</h3>
+          </svg></div>
+        <div><p class="lbl kind">Classic</p><h3>Mystery</h3></div>
         <p>One Murderer, one Sheriff and a lobby full of Innocents. The Murderer wins by dropping everyone. Everyone else wins by stopping the knife or outlasting the clock.</p>
-      </article>
-      <article class="card" style="--c:var(--gold)">
-        <div class="art">
-          <svg viewBox="0 0 320 190" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      </li>
+      <li style="--c:var(--gold)">
+        <div class="art"><svg viewBox="0 0 320 190" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <g transform="translate(160 100) rotate(-38)"><path d="M0 -78 L11 -58 L11 8 L-11 8 L-11 -44 Z"/><path d="M-20 8H20M-6 12V50H6V12"/></g>
             <g transform="translate(160 100) rotate(38)"><path d="M0 -78 L-11 -58 L-11 8 L11 8 L11 -44 Z"/><path d="M-20 8H20M-6 12V50H6V12"/></g>
-          </svg>
-        </div>
-        <p class="px kind">Free-for-all</p>
-        <h3>Knife Fight</h3>
+          </svg></div>
+        <div><p class="lbl kind">Free-for-all</p><h3>Knife Fight</h3></div>
         <p>No roles and no secrets. Every monkey gets a knife, and the last one still swinging takes the round.</p>
-      </article>
-      <article class="card" style="--c:var(--teal)">
-        <div class="art">
-          <svg viewBox="0 0 320 190" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      </li>
+      <li style="--c:var(--teal)">
+        <div class="art"><svg viewBox="0 0 320 190" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M24 94h46v24H24zM70 90l22-8v48l-22-8z"/>
             <path d="M100 86L300 34V176L100 126Z" fill="currentColor" fill-opacity=".1" stroke-dasharray="2 7"/>
             <path d="M232 22v.01M250 22v.01" stroke="#ff4d52" stroke-width="7"/>
-          </svg>
-        </div>
-        <p class="px kind">Hide</p>
-        <h3>Lights Out</h3>
+          </svg></div>
+        <div><p class="lbl kind">Hide</p><h3>Lights Out</h3></div>
         <p>The power cuts and the Murderer can see in the dark. Everyone else gets a flashlight, and the battery does not last.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- BETWEEN ROUNDS -->
-  <section class="sec center loot">
-    <p class="px eyebrow">Between rounds</p>
-    <ol class="steps">
-      <li><span class="px num">01</span>Grab coins while you are still breathing.</li>
-      <li><span class="px num">02</span>Spend them in the lobby shop.</li>
-      <li><span class="px num">03</span>Walk into the next round with a nicer knife.</li>
+      </li>
     </ol>
   </section>
 
-  <!-- FRIENDS -->
-  <section id="friends" class="sec center">
-    <h2>Bring friends. Trust none of them.</h2>
-    <p class="lede sub">The people you know are the worst liars. That is the fun part.</p>
-    <ul class="feat">
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-        <h3>Voice chat up close</h3>
-        <p>Your voice comes out of your monkey and fades with distance. Accuse someone to their face, or whisper behind a crate.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
-        <h3>Public or private</h3>
-        <p>Drop into an open lobby, or start a private room and share the code with your friends.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l3 5-9 11L3 9zM3 9h18"/></svg>
-        <h3>Knives and skins</h3>
-        <p>Coins from every round buy knives, guns and effects. Everyone in the room sees what you are carrying.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM5 9.5a2.2 2.2 0 1 0 .6 4.2M19 9.5a2.2 2.2 0 1 1-.6 4.2M10 15q2 1.5 4 0"/><path d="M9.5 11v.01M14.5 11v.01" stroke-width="2.6"/></svg>
-        <h3>Your own monkey</h3>
-        <p>Pick your fur colour and hats in the lobby. It makes you easy to remember, which is not always a good thing.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>
-        <h3>Map votes</h3>
-        <p>The lobby votes on the next map between rounds. Learn the dead ends and the good hiding spots.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
-        <h3>Mute and report</h3>
-        <p>Mute or report any player from the board in the lobby.</p>
-      </li>
-    </ul>
+  <!-- LOBBY -->
+  <section id="lobby" class="sec">
+    <p class="lbl eyebrow">In the lobby</p>
+    <h2>Your friends are the worst liars.</h2>
+    <dl class="list">
+      <div><dt>Voice chat up close</dt><dd>Your voice comes out of your monkey and fades with distance. Accuse someone to their face, or whisper behind a crate.</dd></div>
+      <div><dt>Public or private</dt><dd>Drop into an open lobby, or start a private room and share the code with your friends.</dd></div>
+      <div><dt>Coins, knives and skins</dt><dd>Grab coins while you are still breathing, then spend them in the lobby shop on knives, guns and effects.</dd></div>
+      <div><dt>Your own monkey</dt><dd>Pick your fur colour and hats. It makes you easy to remember, which is not always a good thing.</dd></div>
+      <div><dt>Map votes</dt><dd>The lobby votes on the next map between rounds. Learn the dead ends and the good hiding spots.</dd></div>
+      <div><dt>Mute and report</dt><dd>Mute or report any player from the board in the lobby.</dd></div>
+    </dl>
   </section>
 
   <!-- GET -->
   <section id="get" class="final" data-shape="monkey" data-x=".5" data-y=".33" data-s=".28" data-ym=".3" data-sm=".25">
-    <h2>See you in the lobby.</h2>
+    <h2>Watch your back.</h2>
     <p class="lede">Murder Monkey is in development for VR. Join the Discord for playtests and release news.</p>
     <div class="cta">
       <a class="btn" data-link="discord" href="#get">Join the Discord</a>
@@ -253,7 +170,7 @@
 </main>
 
 <footer class="foot">
-  <p class="px">© 2026 Murder Monkey</p>
+  <p class="lbl">&copy; 2026 Murder Monkey</p>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>

@@ -32,6 +32,13 @@ for (const a of $$("[data-link]")) {
   else if (kind === "discord") a.addEventListener("click", e => { e.preventDefault(); say("The Discord invite is not live yet."); });
 }
 
+/* ---------- the role this visit is dealt ---------- */
+const ROLES = [["Innocent", "var(--teal)"], ["The Sheriff", "var(--gold)"], ["The Murderer", "var(--red-hi)"]];
+const dealt = rnd(), mine = ROLES[dealt < .7 ? 0 : dealt < .85 ? 1 : 2];
+const myRole = $("#myRole");
+myRole.textContent = mine[0];
+myRole.style.color = mine[1];
+
 /* ==================================================================
    Particle mascot: every shape is a cloud of points sampled from
    simple solids, and the cloud morphs from one shape to the next.
@@ -212,7 +219,15 @@ function knife(b, at, s, rot) {
 }
 
 const makers = {
-  orb: () => mk().ell([0, 0, 0], [1, 1, 1], () => (rnd() < .72 ? FUR : BONE)).build(N),
+  question() {
+    const b = mk(), col = () => (rnd() < .78 ? BONE : FUR), pts = [];
+    for (let a = 200; a >= -40; a -= 30) pts.push([Math.cos(a * Math.PI / 180) * .5, .55 + Math.sin(a * Math.PI / 180) * .5, 0]);
+    pts.push([.16, -.02, 0], [0, -.2, 0], [0, -.42, 0]);
+    b.ell(pts[0], [.17, .17, .17], col);
+    for (let i = 0; i < pts.length - 1; i++) b.cap(pts[i], pts[i + 1], .17, .17, col);
+    b.ell([0, -.88, 0], [.2, .2, .2], col);
+    return b.build(N);
+  },
 
   monkey() {
     const b = mk(), F = FUR;
@@ -284,7 +299,7 @@ const shape = name => shapes[name] || (shapes[name] = makers[name]());
 /* ---------- state ---------- */
 let loading = html.classList.contains("loading");
 const stops = $$("[data-shape]");
-let curName = loading ? "orb" : "monkey", tgt = shape(curName);
+let curName = loading ? "question" : "monkey", tgt = shape(curName);
 const P = Float32Array.from(tgt.P), NR = Float32Array.from(tgt.N), C = new Float32Array(N * 3);
 const K = new Float32Array(N), TW = new Float32Array(N), PH = new Float32Array(N);
 for (let i = 0; i < N; i++) { K[i] = calm ? .5 : .035 + rnd() * .085; TW[i] = .72 + rnd() * .28; PH[i] = rnd() * TAU; }
@@ -294,13 +309,15 @@ let mx = 0, my = 0, pmx = 0, pmy = 0, last = performance.now();
 if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", e => { pmx = e.clientX / W * 2 - 1; pmy = e.clientY / H * 2 - 1; }, { passive: true });
 
 function pick() {
-  if (loading) return { n: "orb", x: .5, y: .43, s: .15 };
+  if (loading) return { n: "question", x: .5, y: .4, s: .2 };
   const mid = H * .5, m = W < 1000;
   for (const el of stops) {
     const r = el.getBoundingClientRect();
     if (r.top <= mid && r.bottom > mid) {
-      const d = el.dataset;
-      return { n: d.shape, x: +((m && d.xm) || d.x || .5), y: +((m && d.ym) || d.y || .5), s: +((m && d.sm) || d.s || .4) };
+      const d = el.dataset, y = +((m && d.ym) || d.y || .5), s = +((m && d.sm) || d.s || .4);
+      // stacked layouts: dim the monkey as the copy scrolls up over it
+      const a = el.firstElementChild ? Math.max(.12, Math.min(1, (el.firstElementChild.getBoundingClientRect().top - H * y) / (H * s * .8))) : 1;
+      return { n: d.shape, x: +((m && d.xm) || d.x || .5), y, s, a: m || el.classList.contains("final") ? a : 1 };
     }
   }
   return { n: "dust", x: .5, y: .5, s: 0 };
@@ -322,8 +339,9 @@ function frame(now) {
   if (tgt.hw) tUnit = Math.min(tUnit, (Math.min(st.x, 1 - st.x) * W - 10) / tgt.hw);
   const e = calm ? 1 : 1 - Math.pow(.925, f), e2 = 1 - Math.pow(.93, f);
   ox += (W * st.x - ox) * e; oy += (H * st.y - oy) * e; unit += (tUnit - unit) * e;
+  alpha += ((st.a === undefined ? 1 : st.a) - alpha) * e;
 
-  if (loading) spin += dt * 1.5; else spin += (spinEnd - spin) * e2;
+  if (loading) spin += dt * 1.1; else spin += (spinEnd - spin) * e2;
   mx += (pmx - mx) * e2; my += (pmy - my) * e2;
   const sway = calm ? .22 : Math.sin(t * .45) * .36;
   const tRy = dusty ? t * .015 : sway + mx * .45, tRx = dusty ? 0 : .05 + my * .13;
@@ -347,7 +365,7 @@ function frame(now) {
     const px = (ox + x1 * unit * pz) | 0, py = (oy - y1 * unit * pz) | 0;
     if (px < 0 || py < 0 || px >= wMax || py >= hMax) continue;
     let sh = (nx || ny || nz) ? .6 + .4 * Math.max(0, nx1 * LX + ny1 * LY + nz2 * LZ) : .95;
-    sh *= TW[i] * (calm ? 1 : .86 + .14 * Math.sin(t * 5 + PH[i]));
+    sh *= alpha * TW[i] * (calm ? 1 : .86 + .14 * Math.sin(t * 5 + PH[i]));
     const col = 0xff000000 | ((b * sh) << 16) | ((g * sh) << 8) | (r * sh);
     const o = py * w + px;
     buf[o] = col; buf[o + 1] = col; buf[o + w] = col; buf[o + w + 1] = col;
@@ -369,13 +387,20 @@ function finish() {
   html.classList.add("ready");
 }
 if (loading) {
-  const text = $("#loadText"), bar = $("#loadBar"), t0 = performance.now(), DUR = 1500;
-  (function tick() {
+  const dealEl = $("#dealRole"), dealHead = $("#dealHead");
+  let n = 0, delay = 70;
+  (function shuffle() {                 // flick through the roles, slow down, land on yours
     if (!loading) return;
-    const p = Math.min(1, (performance.now() - t0) / DUR), v = 1 - Math.pow(1 - p, 2.2);
-    text.textContent = "Loading " + String(Math.round(v * 100)).padStart(2, "0") + "%";
-    bar.style.setProperty("--p", v * 100 + "%");
-    if (p < 1) requestAnimationFrame(tick); else setTimeout(finish, 200);
+    if (delay > 330) {
+      dealEl.textContent = mine[0];
+      dealEl.style.color = mine[1];
+      dealHead.textContent = "Your role";
+      setTimeout(finish, 800);
+      return;
+    }
+    dealEl.textContent = ROLES[n++ % 3][0];
+    delay *= 1.22;
+    setTimeout(shuffle, delay);
   })();
   $("#loader").addEventListener("click", finish);
   addEventListener("keydown", finish, { once: true });
@@ -390,6 +415,23 @@ const seen = new IntersectionObserver(es => {
 for (const a of links) { const s = $(a.getAttribute("href")); if (s) seen.observe(s); }
 const top = new IntersectionObserver(es => { if (es[0].isIntersecting) for (const a of links) a.setAttribute("aria-current", "false"); }, { rootMargin: "-45% 0px -50% 0px" });
 top.observe($(".hero"));
+
+/* ---------- roles: pick one and the monkey changes ---------- */
+const rolesSec = $("#roles"), opts = $$(".opt", rolesSec);
+let roleTimer = 0;
+function setRole(i) {
+  opts.forEach((o, k) => { o.classList.toggle("on", k === i); $("button", o).setAttribute("aria-expanded", String(k === i)); });
+  rolesSec.dataset.shape = $("button", opts[i]).dataset.role;
+}
+function holdRole() { clearInterval(roleTimer); roleTimer = -1; }
+opts.forEach((o, i) => $("button", o).addEventListener("click", () => { holdRole(); setRole(i); }));
+rolesSec.addEventListener("focusin", holdRole);
+if (!calm) new IntersectionObserver(es => {
+  if (roleTimer === -1) return;
+  if (es[0].isIntersecting) {
+    if (!roleTimer) roleTimer = setInterval(() => setRole((opts.findIndex(o => o.classList.contains("on")) + 1) % opts.length), 4200);
+  } else { clearInterval(roleTimer); roleTimer = 0; }
+}, { threshold: .4 }).observe(rolesSec);
 
 /* ==================================================================
    Line-up: seven monkeys in the dark, one of them has the knife.
@@ -421,7 +463,7 @@ function deal() {
   const furs = FURS.map(f => [rnd(), f]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
   lineup.innerHTML = furs.map((f, i) =>
     `<button type="button" class="mk" data-i="${i}" aria-label="Monkey ${i + 1} of 7" style="--sc:${(.9 + rnd() * .12).toFixed(2)}">${monkeySVG(f, i === killer)}</button>`).join("");
-  verdict.textContent = "Seven monkeys, one knife. Move your light over the line-up and pick the one you would shoot.";
+  verdict.textContent = "Seven monkeys, one knife. Sweep your light over the line-up and pick the one you would shoot.";
   redeal.hidden = true;
 }
 function light(x, y) { stage.style.setProperty("--lx", x + "px"); stage.style.setProperty("--ly", y + "px"); }
